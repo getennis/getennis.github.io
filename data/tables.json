@@ -10,10 +10,10 @@
     "anon": false,
     "emoji": "🎾",
     "city": "ירושלים",
-    "points": 1000,
-    "wins": 0,
+    "points": 1042,
+    "wins": 1,
     "losses": 0,
-    "streak": 0,
+    "streak": 1,
     "new": true,
     "move": 0,
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%99%D7%A4%D7%A2%D7%AA"
@@ -23,20 +23,6 @@
   "רמה 3": [
    {
     "rank": 1,
-    "name": "מרדכי א.",
-    "anon": false,
-    "emoji": "🐢",
-    "city": "ירושלים",
-    "points": 1400,
-    "wins": 0,
-    "losses": 0,
-    "streak": 0,
-    "new": true,
-    "move": 0,
-    "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%9E%D7%A8%D7%93%D7%9B%D7%99%20%D7%90."
-   },
-   {
-    "rank": 2,
     "name": "yedidia",
     "anon": false,
     "emoji": "🎾",
@@ -46,11 +32,11 @@
     "losses": 0,
     "streak": 0,
     "new": true,
-    "move": 0,
+    "move": 1,
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20yedidia"
    },
    {
-    "rank": 3,
+    "rank": 2,
     "name": "יואב ב.",
     "anon": false,
     "emoji": "🦊",
@@ -60,13 +46,29 @@
     "losses": 0,
     "streak": 0,
     "new": true,
-    "move": 0,
+    "move": 1,
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%99%D7%95%D7%90%D7%91%20%D7%91."
+   },
+   {
+    "rank": 3,
+    "name": "מרדכי א.",
+    "anon": false,
+    "emoji": "🐢",
+    "city": "ירושלים",
+    "points": 1358,
+    "wins": 0,
+    "losses": 1,
+    "streak": 0,
+    "new": true,
+    "move": -2,
+    "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%9E%D7%A8%D7%93%D7%9B%D7%99%20%D7%90."
    }
   ],
   "רמה 4": [],
   "רמה 5": []
  },
- "recent": [],
- "updated": "02.12 16:54"
+ "recent": [
+  "יפעת ניצחה את מרדכי א. · 5-1"
+ ],
+ "updated": "02.12 17:52"
 }
