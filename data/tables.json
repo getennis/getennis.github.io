@@ -1,9 +1,24 @@
 {
  "ready": true,
- "ranked": 3,
- "players": 3,
+ "ranked": 4,
+ "players": 4,
  "tables": {
-  "רמה 1": [],
+  "רמה 1": [
+   {
+    "rank": 1,
+    "name": "יפעת",
+    "anon": false,
+    "emoji": "🎾",
+    "city": "ירושלים",
+    "points": 1000,
+    "wins": 0,
+    "losses": 0,
+    "streak": 0,
+    "new": true,
+    "move": 0,
+    "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%99%D7%A4%D7%A2%D7%AA"
+   }
+  ],
   "רמה 2": [],
   "רמה 3": [
    {
@@ -53,5 +68,5 @@
   "רמה 5": []
  },
  "recent": [],
- "updated": "09.11 10:47"
+ "updated": "02.12 16:54"
 }
