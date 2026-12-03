@@ -1,7 +1,7 @@
 {
  "ready": true,
- "ranked": 4,
- "players": 4,
+ "ranked": 5,
+ "players": 5,
  "tables": {
   "רמה 1": [
    {
@@ -51,6 +51,20 @@
    },
    {
     "rank": 3,
+    "name": "אפילו ע.",
+    "anon": false,
+    "emoji": "🦊",
+    "city": "רחובות",
+    "points": 1400,
+    "wins": 0,
+    "losses": 0,
+    "streak": 0,
+    "new": true,
+    "move": 0,
+    "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%99%D7%9C%D7%95%20%D7%A2."
+   },
+   {
+    "rank": 4,
     "name": "מרדכי א.",
     "anon": false,
     "emoji": "🐢",
@@ -60,7 +74,7 @@
     "losses": 1,
     "streak": 0,
     "new": true,
-    "move": -2,
+    "move": -3,
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%9E%D7%A8%D7%93%D7%9B%D7%99%20%D7%90."
    }
   ],
@@ -70,5 +84,5 @@
  "recent": [
   "יפעת ניצחה את מרדכי א. · 5-1"
  ],
- "updated": "02.12 17:52"
+ "updated": "03.12 10:55"
 }
