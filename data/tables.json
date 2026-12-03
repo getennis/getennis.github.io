@@ -1,7 +1,7 @@
 {
  "ready": true,
- "ranked": 5,
- "players": 5,
+ "ranked": 6,
+ "players": 6,
  "tables": {
   "רמה 1": [
    {
@@ -78,11 +78,26 @@
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%9E%D7%A8%D7%93%D7%9B%D7%99%20%D7%90."
    }
   ],
-  "רמה 4": [],
+  "רמה 4": [
+   {
+    "rank": 1,
+    "name": "שחקן אנונימי",
+    "anon": true,
+    "emoji": "🦁",
+    "city": "ירושלים",
+    "points": 1600,
+    "wins": 0,
+    "losses": 0,
+    "streak": 0,
+    "new": true,
+    "move": 0,
+    "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20c217ea34"
+   }
+  ],
   "רמה 5": []
  },
  "recent": [
   "יפעת ניצחה את מרדכי א. · 5-1"
  ],
- "updated": "03.12 10:55"
+ "updated": "03.12 11:50"
 }
