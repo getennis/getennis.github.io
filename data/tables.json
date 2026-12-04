@@ -1,7 +1,7 @@
 {
  "ready": true,
- "ranked": 6,
- "players": 6,
+ "ranked": 7,
+ "players": 7,
  "tables": {
   "רמה 1": [
    {
@@ -17,6 +17,20 @@
     "new": true,
     "move": 0,
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%99%D7%A4%D7%A2%D7%AA"
+   },
+   {
+    "rank": 2,
+    "name": "אילן א.",
+    "anon": false,
+    "emoji": "🐢",
+    "city": "ירושלים",
+    "points": 1000,
+    "wins": 0,
+    "losses": 0,
+    "streak": 0,
+    "new": true,
+    "move": 0,
+    "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%90%D7%99%D7%9C%D7%9F%20%D7%90."
    }
   ],
   "רמה 2": [],
@@ -99,5 +113,5 @@
  "recent": [
   "יפעת ניצחה את מרדכי א. · 5-1"
  ],
- "updated": "03.12 11:50"
+ "updated": "04.12 15:52"
 }
