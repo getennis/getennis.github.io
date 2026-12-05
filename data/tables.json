@@ -1,7 +1,7 @@
 {
  "ready": true,
- "ranked": 7,
- "players": 7,
+ "ranked": 8,
+ "players": 8,
  "tables": {
   "רמה 1": [
    {
@@ -79,6 +79,20 @@
    },
    {
     "rank": 4,
+    "name": "Akiva I.",
+    "anon": false,
+    "emoji": "🎾",
+    "city": "ירושלים",
+    "points": 1400,
+    "wins": 0,
+    "losses": 0,
+    "streak": 0,
+    "new": true,
+    "move": 0,
+    "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20Akiva%20I."
+   },
+   {
+    "rank": 5,
     "name": "מרדכי א.",
     "anon": false,
     "emoji": "🐢",
@@ -88,7 +102,7 @@
     "losses": 1,
     "streak": 0,
     "new": true,
-    "move": -3,
+    "move": -4,
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%9E%D7%A8%D7%93%D7%9B%D7%99%20%D7%90."
    }
   ],
@@ -113,5 +127,5 @@
  "recent": [
   "יפעת ניצחה את מרדכי א. · 5-1"
  ],
- "updated": "04.12 15:52"
+ "updated": "05.12 17:33"
 }
