@@ -46,7 +46,7 @@
     "losses": 0,
     "streak": 0,
     "new": true,
-    "move": 1,
+    "move": 0,
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20yedidia"
    },
    {
@@ -60,7 +60,7 @@
     "losses": 0,
     "streak": 0,
     "new": true,
-    "move": 1,
+    "move": 0,
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%99%D7%95%D7%90%D7%91%20%D7%91."
    },
    {
@@ -102,7 +102,7 @@
     "losses": 1,
     "streak": 0,
     "new": true,
-    "move": -4,
+    "move": 0,
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%9E%D7%A8%D7%93%D7%9B%D7%99%20%D7%90."
    }
   ],
@@ -127,5 +127,5 @@
  "recent": [
   "יפעת ניצחה את מרדכי א. · 5-1"
  ],
- "updated": "05.12 17:33"
+ "updated": "09.12 01:01"
 }
