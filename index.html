@@ -135,10 +135,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#C9D3EC}
 
 /* floating Roni */
-.fab{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:10px;text-decoration:none;background:#0F2150;border:1px solid rgba(221,245,58,.45);border-radius:999px;padding:5px 16px 5px 5px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100vw - 36px)}
+.fab{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:10px;text-decoration:none;background:#0F2150;border:1px solid rgba(221,245,58,.45);border-radius:999px;padding:5px 16px 5px 5px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100vw - 36px);transition:opacity .2s ease,visibility .2s ease}
 .fab img{width:44px;height:44px;border-radius:50%}
 .fab b{display:block;color:var(--lime);font-size:14px;line-height:1.2;white-space:nowrap}
 .fab small{display:block;color:var(--mute);font-size:12px;line-height:1.2;white-space:nowrap}
+.fab .fab-short{display:none}
 
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:40px}
@@ -151,14 +152,17 @@ footer a{color:#C9D3EC}
   th.city,td.city,th.streak,td.streak{display:none}
   td,th{padding:10px 10px}
   .chat{height:500px}
-  .fab{left:12px;bottom:12px;gap:8px;padding:3px 12px 3px 3px;max-width:calc(100vw - 24px)}
-  .fab img{width:40px;height:40px}
-  .fab b{font-size:13px}
-  .fab small{font-size:11px}
-  footer{padding-bottom:108px}
   section.block{padding:60px 0}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media (max-width:767px){
+  .fab{left:12px;bottom:12px;gap:6px;padding:4px 12px 4px 4px;min-width:44px;min-height:44px;max-width:calc(100vw - 24px);opacity:0;visibility:hidden;pointer-events:none}
+  .fab.fab-on{opacity:1;visibility:visible;pointer-events:auto}
+  .fab img{width:36px;height:36px}
+  .fab .fab-copy{display:none}
+  .fab .fab-short{display:block;color:var(--lime);font-weight:800;font-size:15px;line-height:1}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.fab{transition:none}}
 </style>
 </head>
 <body>
@@ -309,7 +313,7 @@ footer a{color:#C9D3EC}
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="מתחילים לדבר עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="44px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="44px" alt="" width="44" height="44"></picture><span><b>מתחילים לדבר עם רוני</b><small>בוואטסאפ</small></span></a>
+<a class="fab" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="מתחילים לדבר עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="40px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="40px" alt="" width="36" height="36"></picture><span class="fab-copy"><b>מתחילים לדבר עם רוני</b><small>בוואטסאפ</small></span><b class="fab-short">רוני</b></a>
 
 <script>
 (function(){
@@ -332,6 +336,28 @@ footer a{color:#C9D3EC}
   }
   play();
   $("replay").addEventListener("click", play);
+
+  // On a phone, keep the floater hidden while the hero WhatsApp button is on screen,
+  // and also while the chat field sits in the same corner, so it does not cover that text.
+  (function(){
+    var fab = document.querySelector(".fab");
+    var cta = document.querySelector(".cta-row .btn-lime");
+    var field = document.getElementById("compose");
+    if (!fab || !cta || !field || !window.IntersectionObserver) return;
+    var mq = window.matchMedia("(max-width: 767px)");
+    var ctaOn = true, fieldInCorner = false;
+    function apply(){ fab.classList.toggle("fab-on", mq.matches ? !(ctaOn || fieldInCorner) : false); }
+    new IntersectionObserver(function(entries){
+      ctaOn = entries[0].isIntersecting;
+      apply();
+    }, { threshold: 0 }).observe(cta);
+    new IntersectionObserver(function(entries){
+      fieldInCorner = entries[0].isIntersecting;
+      apply();
+    }, { rootMargin: "-82% 0px 0px 0px", threshold: 0 }).observe(field);
+    if (mq.addEventListener) mq.addEventListener("change", apply);
+    else if (mq.addListener) mq.addListener(apply);
+  })();
   $("compose").addEventListener("submit", function(e){
     e.preventDefault();
     var txt = $("compose-text").value.trim() || "היי";
