@@ -4,113 +4,466 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeTennis – מוצאים שותף לטניס</title>
-<meta name="description" content="GeTennis מחבר בין שחקני טניס: רוני, הסוכן שלנו בוואטסאפ, מוצא לך שותף ברמה שלך, בעיר ובזמן שנוח לך – ושומר תוצאות, דירוג והיסטוריה.">
-<!-- Meta domain verification tag goes here, e.g. <meta name="facebook-domain-verification" content="..."> -->
+<meta name="description" content="רוני, הבוט של GeTennis בוואטסאפ, מוצא לך שותף לטניס ברמה שלך, בעיר ובזמן שנוח לך, ושומר תוצאות ודירוג.">
 <meta property="og:title" content="GeTennis – מוצאים שותף לטניס">
 <meta property="og:description" content="רוני מוצא לך שותף לטניס ברמה שלך, בעיר ובזמן שנוח לך.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="https://getennis.com/assets/og.jpg">
+<meta property="og:url" content="https://getennis.com/">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Secular+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap"></noscript>
+<style>
+:root{--bg:#050C22;--bg2:#0A1634;--panel:#0C1A3D;--line:#1C2C55;--ink:#F2F5FF;--mute:#9AA8C9;--lime:#DDF53A;--teal:#2ED3B7;--r:16px}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 20px;font-size:16px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-lime{background:var(--lime);color:#0A1634}
+.btn-lime:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:#2A3D6E}
+.btn-ghost:hover{border-color:var(--lime)}
+.btn-sm{padding:8px 14px;font-size:14px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,12,34,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px}
+.brand picture,.fab picture,.chat-head .av picture{display:contents}
+.brand img{width:36px;height:36px;border-radius:50%}
+nav.links{display:flex;align-items:center;gap:22px;font-size:15px}
+nav.links a.plain{text-decoration:none;color:var(--mute)}
+nav.links a.plain:hover{color:var(--ink)}
+.actions{display:flex;gap:10px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(700px 380px at 80% 20%,rgba(46,211,183,.10),transparent 70%),radial-gradient(600px 400px at 10% 90%,rgba(221,245,58,.06),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--lime);border:1px solid rgba(221,245,58,.35);background:rgba(221,245,58,.06);padding:5px 12px;border-radius:999px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.08;margin:18px 0 18px;font-weight:800;letter-spacing:-.5px}
+h1 span{display:block;color:var(--lime)}
+.lede{font-size:18px;color:#C9D3EC;max-width:540px;margin:0 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;gap:40px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:26px;font-weight:800}
+.facts span{font-size:14px;color:var(--mute)}
+
+/* chat demo */
+.chat{background:linear-gradient(180deg,#0F2150,#0A1838);border:1px solid #243A73;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;height:520px}
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #22366A}
+.chat-head .av{position:relative;flex:none;display:block;border-radius:50%}
+.chat-head .av img{width:42px;height:42px;border-radius:50%;display:block}
+.chat-head .av::after{content:"";position:absolute;bottom:1px;left:1px;width:10px;height:10px;border-radius:50%;background:#25D366;border:2px solid #0F2150}
+.chat-head .who{flex:1;min-width:0}
+.chat-head .who b{display:block;font-size:15px}
+.chat-head .who small{color:var(--teal);font-size:12.5px}
+.demo-tag{font-size:12px;color:var(--mute);border:1px solid #2A3D6E;border-radius:999px;padding:2px 10px}
+.replay{background:none;border:0;color:var(--mute);cursor:pointer;padding:6px;border-radius:8px}
+.replay:hover{color:var(--ink)}
+.msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:none}
+.msg{max-width:78%;padding:9px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;animation:pop .35s ease both}
+.msg.bot{align-self:flex-start;background:#1A2F66;border-top-right-radius:4px}
+.msg.me{align-self:flex-end;background:var(--lime);color:#0A1634;border-top-left-radius:4px}
+.typing{align-self:flex-start;background:#1A2F66;border-radius:14px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9AA8C9;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes dot{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid #22366A}
+.quick a{font-size:13px;text-decoration:none;color:var(--lime);border:1px solid rgba(221,245,58,.4);border-radius:999px;padding:4px 12px}
+.quick a:hover{background:rgba(221,245,58,.08)}
+.compose{display:flex;gap:8px;padding:12px 16px 14px}
+.compose input{flex:1;min-width:0;background:#0A1634;border:1px solid #2A3D6E;border-radius:12px;color:var(--ink);padding:10px 12px;font:inherit;font-size:14px}
+.compose input::placeholder{color:#7584A8}
+.compose button{flex:none;width:42px;height:42px;border-radius:12px;border:0;background:var(--lime);color:#0A1634;cursor:pointer;display:grid;place-items:center}
+.chat-note{font-size:12.5px;color:var(--mute);text-align:center;margin:10px 0 0}
+
+/* sections */
+section.block{padding:80px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.2;margin:0 0 8px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 32px;font-size:16px}
+.video-wrap{max-width:880px;margin:0 auto}
+.video-wrap video{width:100%;display:block;border-radius:18px;border:1px solid #243A73;background:#000;aspect-ratio:16/9}
+.video-cap{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.step .num{font-size:30px;font-weight:800;color:#2A3D6E;line-height:1}
+.step h3{margin:14px 0 6px;font-size:19px}
+.step h3 small{color:var(--teal);font-weight:500;font-size:14px;margin-inline-start:6px}
+.step p{margin:0;color:#B9C4DF;font-size:15px}
+
+/* board */
+.board-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.board-head .sub{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-bottom:16px;font-size:14px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font:inherit;font-size:13.5px;background:transparent;color:#C9D3EC;border:1px solid #2A3D6E;border-radius:10px;padding:5px 12px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--lime);color:#0A1634;border-color:var(--lime);font-weight:700}
+.recent{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14.5px;color:#C9D3EC;margin-bottom:16px}
+.recent b{color:var(--teal);font-weight:500}
+.table{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;color:var(--mute);font-size:13px;text-align:start;padding:12px 16px;border-bottom:1px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid #15244A}
+tr:last-child td{border-bottom:0}
+td.rank{color:var(--lime);font-weight:700;width:56px}
+.pl{display:flex;align-items:center;gap:10px}
+.pl .ini{width:30px;height:30px;border-radius:50%;background:#16285A;display:grid;place-items:center;font-size:13px;flex:none}
+.tag{font-size:11.5px;color:var(--mute);border:1px solid #2A3D6E;border-radius:999px;padding:0 8px}
+td.pts{font-weight:700}
+.ch{font-size:13px;text-decoration:none;color:var(--lime);border:1px solid rgba(221,245,58,.4);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute);margin-top:14px}
+.legend b{color:#C9D3EC;font-weight:500}
+
+/* privacy */
+.facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fact{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.fact h3{margin:0 0 6px;font-size:17px}
+.fact p{margin:0;color:#B9C4DF;font-size:15px}
+
+footer{border-top:1px solid var(--line);padding:36px 0 90px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#C9D3EC}
+
+/* floating Roni */
+.fab{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:10px;text-decoration:none;background:#0F2150;border:1px solid rgba(221,245,58,.45);border-radius:999px;padding:5px 16px 5px 5px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100vw - 36px);transition:opacity .2s ease,visibility .2s ease}
+.fab img{width:44px;height:44px;border-radius:50%}
+.fab b{display:block;color:var(--lime);font-size:14px;line-height:1.2;white-space:nowrap}
+.fab small{display:block;color:var(--mute);font-size:12px;line-height:1.2;white-space:nowrap}
+.fab .fab-short{display:none}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:40px}
+  .steps,.facts3{grid-template-columns:1fr}
+  nav.links a.plain{display:none}
+  .actions .btn-ghost{display:none}
+}
+@media (max-width:640px){
+  .facts{gap:28px}
+  th.city,td.city,th.streak,td.streak{display:none}
+  td,th{padding:10px 10px}
+  .chat{height:500px}
+  section.block{padding:60px 0}
+}
+@media (max-width:767px){
+  .fab{left:12px;bottom:12px;gap:6px;padding:4px 12px 4px 4px;min-width:44px;min-height:44px;max-width:calc(100vw - 24px);opacity:0;visibility:hidden;pointer-events:none}
+  .fab.fab-on{opacity:1;visibility:visible;pointer-events:auto}
+  .fab img{width:36px;height:36px}
+  .fab .fab-copy{display:none}
+  .fab .fab-short{display:block;color:var(--lime);font-weight:800;font-size:15px;line-height:1}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.fab{transition:none}}
+</style>
 </head>
 <body>
-<div class="pilot" role="note">🛠️ אנחנו בתקופת הרצה – נשמח לכל הערה: כתבו לרוני <b>"משוב: …"</b> בוואטסאפ, או ל-<a href="mailto:info@getennis.com">info@getennis.com</a></div>
 
-<div class="ticker" id="ticker" hidden>
-  <div class="label"><span class="dot"></span>תוצאות אחרונות</div>
-  <div class="track"><div class="items" id="ticker-items"></div></div>
-</div>
-
-<div class="wrap">
-  <header class="nav">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="36px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="36px" alt="" width="36" height="36"></picture>GeTennis</a>
     <nav class="links" aria-label="ראשי">
-      <a class="btn ball" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99">להתחיל עם הבוט</a>
-      <a href="how.html">איך זה עובד</a>
-      <a href="#table">טבלת דירוג</a>
-      <a href="me.html">האזור שלי</a>
+      <a class="plain" href="#how">איך זה עובד</a>
+      <a class="plain" href="#board">לוח התוצאות</a>
+      <a class="plain" href="#youth" id="youth-link" hidden>טבלת נוער</a>
+      <a class="plain" href="#about">על השירות</a>
+      <a class="plain" href="https://app.getennis.com/me">האזור שלי</a>
+      <span class="actions">
+        <a class="btn btn-ghost btn-sm" href="https://wa.me/972515564580?text=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%AA%D7%95%D7%A6%D7%90%D7%94" target="_blank" rel="noopener">דיווח תוצאה</a>
+        <a class="btn btn-lime btn-sm" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener">להתחיל עם רוני</a>
+      </span>
     </nav>
-    <a class="brand" href="index.html"><span>GeTennis</span><img src="assets/logo.png" alt=""></a>
-  </header>
+  </div>
+</header>
 
-  <div class="hero">
-    <svg class="lines" viewBox="0 0 1100 460" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="40" y="30" width="1020" height="400" fill="none" stroke="#fff" stroke-width="4"/>
-      <path d="M40 80h1020M40 380h1020M550 30v400M300 80v300M800 80v300M300 230h500" stroke="#fff" stroke-width="3" fill="none"/>
-    </svg>
-    <div class="ballfx" aria-hidden="true"></div>
-    <div class="badge" lang="en"><span class="dot"></span>LIVE</div>
-    <h1 class="display">המשחק הבא שלך כבר מחכה במגרש</h1>
-    <p>רוני הסוכן מוצא לך שותף ברמה שלך, בעיר ובזמן שנוח לך. כל תוצאה נרשמת – וכל ניצחון מקפיץ אותך בטבלה.</p>
-    <div class="row-gap">
-      <a class="btn ball big" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99">להתחיל עם הבוט</a>
-      <a class="btn dark big" href="#table">לטבלת הדירוג</a>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><i></i>קהילת הטניס והדירוג של ישראל</span>
+      <h1>המשחק הבא שלך<span>כבר מחכה במגרש</span></h1>
+      <p class="lede">רוני מוצא לך שותף לטניס ברמה שלך. בקשה אחת, וכל מי שמתאים מקבל הצעה. אחרי המשחק אפשר לעדכן את התוצאה, והטבלה מתעדכנת.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener">לכתוב לרוני בוואטסאפ ←</a>
+        <a class="btn btn-ghost" href="#board">לטבלת הדירוג</a>
+      </div>
+      <div class="facts">
+        <div><b>2 דק׳</b><span>בקשה אחת, ורוני מציע שותפים</span></div>
+        <div><b>5 רמות</b><span>מ-1 (מתחילים) עד 5</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="chat" aria-label="הדגמה של שיחה עם רוני">
+        <div class="chat-head">
+          <a class="av" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="לפתוח שיחה עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="42px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="42px" alt="" width="42" height="42"></picture></a>
+          <div class="who"><b>רוני · GeTennis</b><small>בוואטסאפ</small></div>
+          <span class="demo-tag">הדגמה</span>
+          <button class="replay" type="button" id="replay" aria-label="להריץ שוב את ההדגמה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="quick">
+          <a href="https://wa.me/972515564580?text=%D7%91%D7%90%20%D7%9C%D7%99%20%D7%9C%D7%A9%D7%97%D7%A7%20%D7%94%D7%A2%D7%A8%D7%91" target="_blank" rel="noopener">בא לי לשחק הערב</a>
+          <a href="https://wa.me/972515564580?text=%D7%9E%D7%97%D7%A4%D7%A9%20%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D" target="_blank" rel="noopener">מחפש שותף בירושלים</a>
+        </div>
+        <form class="compose" id="compose">
+          <input id="compose-text" type="text" placeholder="כתבו לרוני… השיחה תיפתח בוואטסאפ" aria-label="הודעה לרוני">
+          <button type="submit" aria-label="לשלוח בוואטסאפ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>
+        </form>
+      </div>
+      <p class="chat-note">זו הדגמה. כל הודעה כאן נפתחת בוואטסאפ מול רוני.</p>
     </div>
   </div>
+</section>
 
-  <section id="table">
+<section class="block" id="video">
+  <div class="wrap">
+    <div class="video-wrap">
+      <video controls playsinline preload="metadata" poster="assets/video-poster.jpg">
+        <source src="gemini-video-fixed.mp4" type="video/mp4">
+      </video>
+      <p class="video-cap">מהספה, דרך רוני, למגרש.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <h2>שלוש מכות וזה במגרש</h2>
+    <p class="sub">הכול קורה בשיחה אחת בוואטסאפ.</p>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>כותבים לרוני<small>הגשה</small></h3><p>2 דקות הרשמה בוואטסאפ: מבקשים לשחק, ואז רוני מוצא שותפים.</p></div>
+      <div class="step"><div class="num">02</div><h3>מקבלים שותף<small>ראלי</small></h3><p>רוני שולח את הבקשה לשחקנים מתאימים, ומי שאומר כן מגיע אליכם ככרטיס.</p></div>
+      <div class="step"><div class="num">03</div><h3>מדווחים ומטפסים<small>נקודה</small></h3><p>אחרי המשחק כותבים לרוני את התוצאה במשפט אחד, והטבלה מתעדכנת.</p></div>
+    </div>
+    <p class="sub" style="margin-top:22px">ההסבר המלא, כולל <a href="how.html#points">איך נספרות הנקודות</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="board">
+  <div class="wrap">
     <div class="board-head">
       <div>
-        <h2 class="display">לוח התוצאות</h2>
-        <div class="sub" id="board-sub">טוען…</div>
+        <h2>לוח התוצאות והדירוג</h2>
+        <p class="sub" id="board-sub">טוען…</p>
       </div>
-      <div class="filters" id="filters" hidden>
-        <div class="pills" role="group" aria-label="רמה" id="levels"></div>
-        <div class="pills" role="group" aria-label="עיר" id="cities"></div>
-      </div>
+      <a class="btn btn-ghost btn-sm" href="https://wa.me/972515564580?text=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%AA%D7%95%D7%A6%D7%90%D7%94" target="_blank" rel="noopener">לדווח תוצאה</a>
     </div>
-    <div id="board"></div>
-    <div class="legend" id="legend" hidden>
-      <span><b>מאזן</b> – משחקים שניצחת מול משחקים שהפסדת</span>
-      <span><b style="color: var(--streak)">רצף ניצחונות</b> – ניצחונות ברצף, בלי הפסד באמצע</span>
-      <span><b>חדש/ה</b> – פחות מ-5 משחקים, הדירוג עוד מתייצב</span>
-      <a href="how.html#points">איך נספרות הנקודות?</a>
+    <div class="recent" id="recent" hidden></div>
+    <div class="filters">
+      <div class="pills" role="group" aria-label="רמה"><span>רמה:</span><span id="levels" class="pills"></span></div>
+      <div class="pills" role="group" aria-label="עיר"><span>עיר:</span><span id="cities" class="pills"></span></div>
     </div>
-    <p class="youth-note">מתחת ל-18? לשחקנים צעירים יש טבלת נוער משלהם, סגורה, באזור האישי 🔒
-      <a href="https://app.getennis.com/me">לאזור האישי</a></p>
-  </section>
+    <div class="table" id="table"></div>
+    <div class="legend">
+      <span><b>מאזן</b> ניצחונות–הפסדים</span>
+      <span><b>חדש/ה</b> פחות מ-5 משחקים, הדירוג עוד מתייצב</span>
+      <span id="youth-legend">שחקנים מתחת לגיל 18 לא מוצגים כאן. יש להם טבלת נוער סגורה <a href="https://app.getennis.com/me">באזור האישי</a>.</span>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2 class="display">שלוש מכות וזה במגרש</h2>
-    <div class="cards">
-      <div class="card"><div class="kicker">הגשה</div><h3>כותבים לרוני</h3><p>רמה, עיר ומתי נוח – שתי דקות בוואטסאפ.</p></div>
-      <div class="card"><div class="kicker">ראלי</div><h3>מקבלים שותף</h3><p>רוני שולח את הבקשה לשחקנים מתאימים, ומי שאומר כן מגיע אליך ככרטיס.</p></div>
-      <div class="card"><div class="kicker">נקודה</div><h3>מדווחים ומטפסים</h3><p>תוצאה במשפט אחד, והלוח מתעדכן.</p></div>
-    </div>
-    <p><a href="how.html">ההסבר המלא, כולל איך נספרות הנקודות ←</a></p>
-  </section>
-
-  <section>
-    <h2 class="display">על השירות</h2>
-    <div class="card">
-      <p>GeTennis הוא שירות קהילתי לשחקני טניס חובבים. השירות פועל בצ'אט: השחקנים נרשמים בשיחה, מגדירים רמה ומתי נוח
-        להם, ומקבלים בקשות משחק רק אם בחרו בכך.
-        מספר הטלפון עובר לשחקן אחר רק אחרי ששני הצדדים הסכימו להתחבר. את המגרש סוגרים ומשלמים ביניהם, ואנחנו מצרפים קישור
-        להזמנה. שחקנים מתחת לגיל 18 מחוברים רק לבני גילם ואינם מוצגים בטבלאות הציבוריות.</p>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <h2 class="display">צור קשר · Contact</h2>
-    <div class="card">
-      <dl>
-        <dt>שם העסק · Business</dt><dd>GeTennis</dd>
-        <dt>אימייל · Email</dt><dd><a href="mailto:info@getennis.com">info@getennis.com</a></dd>
-        <dt>מיקום · Location</dt><dd>ישראל · Israel</dd>
-      </dl>
-    </div>
-  </section>
-</div>
-
-<footer class="site">
+<section class="block" id="youth" hidden>
   <div class="wrap">
-    <span>בטבלה רק שם פרטי ואות – או בלי שם, עם אימוג'י. שחקנים מתחת ל-18 לא מוצגים, ואפשר לצאת מהטבלה בכל רגע.</span>
-    <span><a href="privacy.html">מדיניות פרטיות · Privacy</a> · <a href="terms.html">תנאי שימוש · Terms</a> · © 2026 GeTennis</span>
+    <div class="board-head">
+      <div>
+        <h2>טבלת הנוער</h2>
+        <p class="sub" id="youth-sub">שחקנים מתחת לגיל 18, בנפרד מהטבלה למעלה.</p>
+      </div>
+    </div>
+    <div class="recent" id="youth-recent" hidden></div>
+    <div class="filters">
+      <div class="pills" role="group" aria-label="רמה"><span>רמה:</span><span id="youth-levels" class="pills"></span></div>
+      <div class="pills" role="group" aria-label="עיר"><span>עיר:</span><span id="youth-cities" class="pills"></span></div>
+    </div>
+    <div class="table" id="youth-table"></div>
+    <div class="legend">
+      <span><b>מאזן</b> ניצחונות–הפסדים</span>
+      <span><b>חדש/ה</b> פחות מ-5 משחקים, הדירוג עוד מתייצב</span>
+      <span>שם פרטי ואות, או אימוג׳י בלי שם. בלי שם מלא ובלי טלפון.</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <h2>על השירות</h2>
+    <p class="sub">GeTennis הוא שירות קהילתי לשחקני טניס חובבים.</p>
+    <div class="facts3">
+      <div class="fact"><h3>המספר שלך נשאר אצלך</h3><p>מספר הטלפון עובר לשחקן אחר רק אחרי ששני הצדדים הסכימו להתחבר. בטבלה מופיעים שם פרטי ואות, או אימוג׳י בלי שם.</p></div>
+      <div class="fact"><h3>בקשות רק כשבא לך</h3><p>בקשות משחק מגיעות רק אם בחרת לקבל אותן, לפי הימים והרמה שהגדרת מול רוני.</p></div>
+      <div class="fact"><h3>את המגרש סוגרים ביניכם</h3><p>אחרי שמתחברים, מזמינים ומשלמים על המגרש ישירות. רוני מצרף קישור להזמנה.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>אנחנו בתקופת הרצה. הערות לרוני (״משוב: …״) או ל-<a href="mailto:info@getennis.com">info@getennis.com</a></span>
+    <span><a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a> · © 2026 GeTennis</span>
   </div>
 </footer>
 
-<script src="board.js"></script>
+<a class="fab" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="מתחילים לדבר עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="40px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="40px" alt="" width="36" height="36"></picture><span class="fab-copy"><b>מתחילים לדבר עם רוני</b><small>בוואטסאפ</small></span><b class="fab-short">רוני</b></a>
+
+<script>
+(function(){
+  var WA = "https://wa.me/972515564580";
+  var $ = function(id){return document.getElementById(id)};
+  var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+
+  // Chat demo: scripted, nothing typed here reaches Roni. Send opens WhatsApp.
+  var script = [["bot","היי! אני רוני מ-GeTennis. באיזו רמה אתם משחקים, מ-1 עד 5?"],["me","3, בערך"],["bot","ומתי נוח לכם השבוע?"],["me","שלישי בערב, ירושלים"],["bot","שלחתי בקשה לשחקנים ברמה 3 בירושלים. כשמישהו יאשר, אעדכן אתכם."]];
+  var timers = [];
+  function play(){
+    timers.forEach(clearTimeout); timers = [];
+    var box = $("msgs"); box.innerHTML = "";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    script.forEach(function(m,i){
+      var t = reduce ? 0 : 500 + i*1300;
+      if (m[0]==="bot" && !reduce && i>0) timers.push(setTimeout(function(){var d=document.createElement("div");d.className="typing";d.id="typing";d.innerHTML="<i></i><i></i><i></i>";box.appendChild(d);box.scrollTop=box.scrollHeight}, t-700));
+      timers.push(setTimeout(function(){var ty=$("typing"); if(ty) ty.remove(); var d=document.createElement("div"); d.className="msg "+m[0]; d.textContent=m[1]; box.appendChild(d); box.scrollTop=box.scrollHeight}, t));
+    });
+  }
+  play();
+  $("replay").addEventListener("click", play);
+
+  // On a phone, keep the floater hidden while the hero WhatsApp button is on screen,
+  // and also while the chat field sits in the same corner, so it does not cover that text.
+  (function(){
+    var fab = document.querySelector(".fab");
+    var cta = document.querySelector(".cta-row .btn-lime");
+    var field = document.getElementById("compose");
+    if (!fab || !cta || !field || !window.IntersectionObserver) return;
+    var mq = window.matchMedia("(max-width: 767px)");
+    var ctaOn = true, fieldInCorner = false;
+    function apply(){ fab.classList.toggle("fab-on", mq.matches ? !(ctaOn || fieldInCorner) : false); }
+    new IntersectionObserver(function(entries){
+      ctaOn = entries[0].isIntersecting;
+      apply();
+    }, { threshold: 0 }).observe(cta);
+    new IntersectionObserver(function(entries){
+      fieldInCorner = entries[0].isIntersecting;
+      apply();
+    }, { rootMargin: "-82% 0px 0px 0px", threshold: 0 }).observe(field);
+    if (mq.addEventListener) mq.addEventListener("change", apply);
+    else if (mq.addListener) mq.addListener(apply);
+  })();
+  $("compose").addEventListener("submit", function(e){
+    e.preventDefault();
+    var txt = $("compose-text").value.trim() || "היי";
+    window.open(WA + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  });
+
+  // Leaderboard: data/tables.json is written by the bot about once an hour.
+  var SNAPSHOT = { "ready": true, "ranked": 8, "players": 8, "tables": { "רמה 1": [ { "rank": 1, "name": "יפעת", "anon": false, "emoji": "🎾", "city": "ירושלים", "points": 1042, "wins": 1, "losses": 0, "streak": 1, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%99%D7%A4%D7%A2%D7%AA" }, { "rank": 2, "name": "אילן א.", "anon": false, "emoji": "🐢", "city": "ירושלים", "points": 1000, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%90%D7%99%D7%9C%D7%9F%20%D7%90." } ], "רמה 2": [], "רמה 3": [ { "rank": 1, "name": "yedidia", "anon": false, "emoji": "🎾", "city": "ירושלים", "points": 1400, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20yedidia" }, { "rank": 2, "name": "יואב ב.", "anon": false, "emoji": "🦊", "city": "ירושלים", "points": 1400, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%99%D7%95%D7%90%D7%91%20%D7%91." }, { "rank": 3, "name": "אפילו ע.", "anon": false, "emoji": "🦊", "city": "רחובות", "points": 1400, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%99%D7%9C%D7%95%20%D7%A2." }, { "rank": 4, "name": "Akiva I.", "anon": false, "emoji": "🎾", "city": "ירושלים", "points": 1400, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20Akiva%20I." }, { "rank": 5, "name": "מרדכי א.", "anon": false, "emoji": "🐢", "city": "ירושלים", "points": 1358, "wins": 0, "losses": 1, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%9E%D7%A8%D7%93%D7%9B%D7%99%20%D7%90." } ], "רמה 4": [ { "rank": 1, "name": "שחקן אנונימי", "anon": true, "emoji": "🦁", "city": "ירושלים", "points": 1600, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20c217ea34" } ], "רמה 5": [] }, "recent": [ "יפעת ניצחה את מרדכי א. · 5-1" ], "updated": "09.12 01:01" };
+  var LEVELS = ["רמה 1","רמה 2","רמה 3","רמה 4","רמה 5"];
+  var data = SNAPSHOT, level = "רמה 3", city = "all";
+  function pills(el, items, cur, pick){
+    el.innerHTML = items.map(function(it){return '<button type="button" class="pill" aria-pressed="'+(it.v===cur)+'" data-v="'+esc(it.v)+'">'+esc(it.label)+'</button>'}).join("");
+    Array.prototype.forEach.call(el.querySelectorAll("button"), function(b){b.addEventListener("click", function(){pick(b.dataset.v)})});
+  }
+  function render(){
+    var all = [].concat.apply([], LEVELS.map(function(n){return data.tables[n]||[]}));
+    var cities = all.map(function(r){return r.city}).filter(function(c,i,a){return c && a.indexOf(c)===i});
+    pills($("levels"), LEVELS.map(function(n){return {v:n,label:n.split(" ")[1]}}), level, function(v){level=v;render()});
+    pills($("cities"), [{v:"all",label:"כל הערים"}].concat(cities.map(function(c){return {v:c,label:c}})), city, function(v){city=v;render()});
+    $("board-sub").textContent = data.players + " שחקנים רשומים · עודכן " + (data.updated||"");
+    var rec = data.recent||[];
+    if (rec.length){ $("recent").innerHTML = "<b>תוצאות אחרונות</b>" + rec.map(function(t){return "<span>"+esc(t)+"</span>"}).join(""); $("recent").hidden=false; }
+    var rows = (data.tables[level]||[]).filter(function(r){return city==="all"||r.city===city});
+    if (!rows.length){ $("table").innerHTML = '<div class="empty">עוד אין שחקנים בטבלה הזו. אולי תהיו הראשונים.</div>'; return; }
+    var head = '<tr><th>מקום</th><th>שחקן/ית</th><th class="city">עיר</th><th>מאזן</th><th class="streak">רצף</th><th>נקודות</th><th></th></tr>';
+    var body = rows.map(function(r){
+      var ini = r.anon ? esc(r.emoji) : esc(r.name.charAt(0));
+      var ch = /^https:\/\/wa\.me\//.test(r.challenge||"") ? '<a class="ch" href="'+esc(r.challenge)+'" target="_blank" rel="noopener" aria-label="לאתגר את '+esc(r.name)+' למשחק">לאתגר</a>' : "";
+      return '<tr><td class="rank">'+r.rank+'</td><td><span class="pl"><span class="ini">'+ini+'</span><span>'+esc(r.name)+'</span>'+(r.new?'<span class="tag">חדש/ה</span>':'')+'</span></td><td class="city">'+esc(r.city||"")+'</td><td><bdi dir="ltr">'+r.wins+'–'+r.losses+'</bdi></td><td class="streak">'+(r.streak>=2?r.streak:'–')+'</td><td class="pts">'+r.points+'</td><td>'+ch+'</td></tr>';
+    }).join("");
+    $("table").innerHTML = "<table>"+head+body+"</table>";
+  }
+  function pickLevel(){ var w = LEVELS.filter(function(n){return (data.tables[n]||[]).length}); level = w.indexOf("רמה 3")>=0 ? "רמה 3" : (w[0]||"רמה 3"); }
+
+  // Youth table: sibling key data.youth, bands "רמה 1"–"רמה 5", same row fields as the adult tables.
+  // The section stays hidden until at least one real row is there. No challenge links.
+  // A published name that is already "שם פ." or an anonymous label is shown as-is.
+  // A longer surname is shortened to an initial, so a full name never stays on the page.
+  var youthLevel = "רמה 3", youthCity = "all", youthPicked = false;
+  function isYouthRow(r){
+    return !!r && typeof r === "object" && typeof r.name === "string" && r.name.trim() &&
+      typeof r.rank === "number" && typeof r.points === "number" && !/[0-9]{6,}/.test(r.name);
+  }
+  function youthBands(y){
+    if (!y || typeof y !== "object" || Array.isArray(y)) return null;
+    var bands = {}, any = false;
+    LEVELS.forEach(function(n){
+      var rows = Array.isArray(y[n]) ? y[n].filter(isYouthRow) : [];
+      bands[n] = rows;
+      if (rows.length) any = true;
+    });
+    return any ? bands : null;
+  }
+  function youthDisplayName(r){
+    var name = String(r.name).replace(/\s+/g, " ").trim();
+    if (r.anon || /אנונימ/.test(name)) return name;
+    var parts = name.split(" ");
+    if (parts.length < 2) return name;
+    var last = parts[parts.length - 1].replace(/\.+$/, "");
+    if (last.length <= 1) return parts[0] + " " + last + ".";
+    return parts[0] + " " + last.charAt(0) + ".";
+  }
+  function renderYouth(){
+    var bands = youthBands(data.youth);
+    var section = $("youth"), link = $("youth-link"), note = $("youth-legend");
+    if (!bands){
+      section.hidden = true;
+      youthPicked = false;
+      if (link) link.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    if (link) link.hidden = false;
+    if (note) note.innerHTML = 'שחקנים מתחת לגיל 18 לא מוצגים בטבלה הזו. <a href="#youth">טבלת הנוער</a> נפרדת, עם שם פרטי ואות או אימוג׳י.';
+    var all = [].concat.apply([], LEVELS.map(function(n){return bands[n] || []}));
+    var cities = all.map(function(r){return r.city}).filter(function(c,i,a){return c && a.indexOf(c)===i});
+    if (!youthPicked){
+      var withRows = LEVELS.filter(function(n){return bands[n].length});
+      youthLevel = withRows.indexOf("רמה 3") >= 0 ? "רמה 3" : withRows[0];
+      youthCity = "all";
+      youthPicked = true;
+    }
+    if (youthCity !== "all" && cities.indexOf(youthCity) < 0) youthCity = "all";
+    pills($("youth-levels"), LEVELS.map(function(n){return {v:n, label:n.split(" ")[1]}}), youthLevel, function(v){ youthLevel = v; renderYouth(); });
+    pills($("youth-cities"), [{v:"all", label:"כל הערים"}].concat(cities.map(function(c){return {v:c, label:c}})), youthCity, function(v){ youthCity = v; renderYouth(); });
+    $("youth-sub").textContent = all.length + " שחקנים מתחת לגיל 18 · עודכן " + (data.updated || "");
+    var rec = (data.youth_recent || []).filter(function(t){return typeof t === "string" && t.trim() && !/[0-9]{6,}/.test(t)});
+    var recent = $("youth-recent");
+    if (rec.length){ recent.innerHTML = "<b>תוצאות אחרונות</b>" + rec.map(function(t){return "<span>"+esc(t)+"</span>"}).join(""); recent.hidden = false; }
+    else recent.hidden = true;
+    var rows = bands[youthLevel].filter(function(r){return youthCity === "all" || r.city === youthCity});
+    if (!rows.length){ $("youth-table").innerHTML = '<div class="empty">עוד אין שחקנים בטבלה הזו. אולי תהיו הראשונים.</div>'; return; }
+    var head = '<tr><th>מקום</th><th>שחקן/ית</th><th class="city">עיר</th><th>מאזן</th><th class="streak">רצף</th><th>נקודות</th></tr>';
+    var body = rows.map(function(r){
+      var shown = youthDisplayName(r);
+      var ini = r.anon ? esc(r.emoji || "🎾") : esc(shown.charAt(0));
+      var wins = typeof r.wins === "number" ? r.wins : 0, losses = typeof r.losses === "number" ? r.losses : 0;
+      var streak = typeof r.streak === "number" && r.streak >= 2 ? r.streak : "–";
+      return '<tr><td class="rank">'+r.rank+'</td><td><span class="pl"><span class="ini">'+ini+'</span><span>'+esc(shown)+'</span>'+(r.new?'<span class="tag">חדש/ה</span>':'')+'</span></td><td class="city">'+esc(r.city||"")+'</td><td><bdi dir="ltr">'+wins+'–'+losses+'</bdi></td><td class="streak">'+streak+'</td><td class="pts">'+r.points+'</td></tr>';
+    }).join("");
+    $("youth-table").innerHTML = "<table>"+head+body+"</table>";
+  }
+
+  pickLevel(); render(); renderYouth();
+  fetch("data/tables.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){ if(d && d.tables){ data=d; pickLevel(); render(); renderYouth(); } }).catch(function(){});
+})();
+</script>
 </body>
 </html>
