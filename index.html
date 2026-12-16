@@ -134,10 +134,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#C9D3EC}
 
 /* floating Roni */
-.fab{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:10px;text-decoration:none;background:#0F2150;border:1px solid rgba(221,245,58,.45);border-radius:999px;padding:5px 16px 5px 5px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.fab{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:10px;text-decoration:none;background:#0F2150;border:1px solid rgba(221,245,58,.45);border-radius:999px;padding:5px 16px 5px 5px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100vw - 36px)}
 .fab img{width:44px;height:44px;border-radius:50%}
-.fab b{display:block;color:var(--lime);font-size:14px;line-height:1.2}
-.fab small{color:var(--mute);font-size:12px}
+.fab b{display:block;color:var(--lime);font-size:14px;line-height:1.2;white-space:nowrap}
+.fab small{display:block;color:var(--mute);font-size:12px;line-height:1.2;white-space:nowrap}
 
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:40px}
@@ -150,8 +150,11 @@ footer a{color:#C9D3EC}
   th.city,td.city,th.streak,td.streak{display:none}
   td,th{padding:10px 10px}
   .chat{height:500px}
-  .fab{padding:4px}
-  .fab span{display:none}
+  .fab{left:12px;bottom:12px;gap:8px;padding:3px 12px 3px 3px;max-width:calc(100vw - 24px)}
+  .fab img{width:40px;height:40px}
+  .fab b{font-size:13px}
+  .fab small{font-size:11px}
+  footer{padding-bottom:108px}
   section.block{padding:60px 0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
@@ -305,7 +308,7 @@ footer a{color:#C9D3EC}
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="לדבר עם רוני בוואטסאפ"><img src="assets/roni-96.png" srcset="assets/roni-96.png 1x, assets/roni-192.png 2x" alt="" width="44" height="44"><span><b>לדבר עם רוני</b><small>בוואטסאפ</small></span></a>
+<a class="fab" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="מתחילים לדבר עם רוני בוואטסאפ"><img src="assets/roni-96.png" srcset="assets/roni-96.png 1x, assets/roni-192.png 2x" alt="" width="44" height="44"><span><b>מתחילים לדבר עם רוני</b><small>בוואטסאפ</small></span></a>
 
 <script>
 (function(){
