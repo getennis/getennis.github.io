@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://getennis.com/assets/og.jpg">
 <meta property="og:url" content="https://getennis.com/">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +35,7 @@ a{color:inherit}
 header.top{position:sticky;top:0;z-index:20;background:rgba(5,12,34,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px}
+.brand picture,.fab picture,.chat-head .av picture{display:contents}
 .brand img{width:36px;height:36px;border-radius:50%}
 nav.links{display:flex;align-items:center;gap:22px;font-size:15px}
 nav.links a.plain{text-decoration:none;color:var(--mute)}
@@ -164,7 +165,7 @@ footer a{color:#C9D3EC}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/roni-96.png" srcset="assets/roni-96.png 1x, assets/roni-192.png 2x" alt="" width="36" height="36">GeTennis</a>
+    <a class="brand" href="#top"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="36px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="36px" alt="" width="36" height="36"></picture>GeTennis</a>
     <nav class="links" aria-label="ראשי">
       <a class="plain" href="#how">איך זה עובד</a>
       <a class="plain" href="#board">לוח התוצאות</a>
@@ -199,7 +200,7 @@ footer a{color:#C9D3EC}
     <div>
       <div class="chat" aria-label="הדגמה של שיחה עם רוני">
         <div class="chat-head">
-          <a class="av" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="לפתוח שיחה עם רוני בוואטסאפ"><img src="assets/roni-96.png" srcset="assets/roni-96.png 1x, assets/roni-192.png 2x" alt="" width="42" height="42"></a>
+          <a class="av" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="לפתוח שיחה עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="42px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="42px" alt="" width="42" height="42"></picture></a>
           <div class="who"><b>רוני · GeTennis</b><small>בוואטסאפ</small></div>
           <span class="demo-tag">הדגמה</span>
           <button class="replay" type="button" id="replay" aria-label="להריץ שוב את ההדגמה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
@@ -308,7 +309,7 @@ footer a{color:#C9D3EC}
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="מתחילים לדבר עם רוני בוואטסאפ"><img src="assets/roni-96.png" srcset="assets/roni-96.png 1x, assets/roni-192.png 2x" alt="" width="44" height="44"><span><b>מתחילים לדבר עם רוני</b><small>בוואטסאפ</small></span></a>
+<a class="fab" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="מתחילים לדבר עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="44px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="44px" alt="" width="44" height="44"></picture><span><b>מתחילים לדבר עם רוני</b><small>בוואטסאפ</small></span></a>
 
 <script>
 (function(){
