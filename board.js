@@ -3,7 +3,53 @@
   const LEVEL_NAMES = ["רמה 1", "רמה 2", "רמה 3", "רמה 4", "רמה 5"];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  let data = null, level = "רמה 3", city = "all";
+  // Deep link: ?city=jerusalem|tel-aviv|haifa (Hebrew city names work too) preselects the
+  // city filter; #board (or a city param) scrolls to the board and highlights it.
+  // Only the city slug is read from the URL - no personal data, nothing persisted.
+  const CITY_SLUGS = { jerusalem: "ירושלים", "tel-aviv": "תל אביב", tel_aviv: "תל אביב", telaviv: "תל אביב", haifa: "חיפה" };
+  const CITY_TO_SLUG = { "ירושלים": "jerusalem", "תל אביב": "tel-aviv", "חיפה": "haifa" };
+  function cityFromQuery() {
+    let raw = "";
+    try { raw = (new URLSearchParams(location.search).get("city") || "").trim(); } catch (e) { /* no query */ }
+    return raw ? (CITY_SLUGS[raw.toLowerCase()] || raw.replace(/-/g, " ")) : "all";
+  }
+  const deepLink = location.hash === "#board" || cityFromQuery() !== "all";
+  let data = null, level = "רמה 3", city = cityFromQuery(), levelPicked = false;
+
+  function syncCityUrl() {
+    try {
+      const u = new URL(location.href);
+      if (city === "all") u.searchParams.delete("city");
+      else u.searchParams.set("city", CITY_TO_SLUG[city] || city);
+      history.replaceState(null, "", u);
+    } catch (e) { /* file:// etc. */ }
+  }
+  function flashBoard() {
+    if (!deepLink) return;
+    const sec = document.getElementById("board-section") || $("board");
+    if (!sec) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const y = sec.getBoundingClientRect().top + window.pageYOffset - 76;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "instant" });
+    sec.classList.add("board-flash");
+    setTimeout(() => sec.classList.remove("board-flash"), 2400);
+  }
+  // Challenge links come from the bot: "אתגר את <name>" (+ " (<code>)" when the name is not
+  // unique) or "אתגר <code>" - exactly what challenges.py target_code() parses. Keep that
+  // text byte-for-byte, re-encode it, and append the attribution token on its own line:
+  // "<challenge text>\nref=site-board" (the bot strips a trailing ref= line before parsing).
+  // Telegram fallback links pass through unchanged - ?start= cannot carry a ref token.
+  function challengeHref(raw) {
+    if (!raw) return "";
+    const m = /^https:\/\/wa\.me\/(\d{7,15})(?:\?text=([^&]*))?$/.exec(raw);
+    if (m) {
+      let txt = "";
+      try { txt = decodeURIComponent((m[2] || "").replace(/\+/g, " ")); } catch (e) { txt = m[2] || ""; }
+      if (!/(^|\n)ref=[a-z0-9-]+\s*$/i.test(txt)) txt += "\nref=site-board";
+      return "https://wa.me/" + m[1] + "?text=" + encodeURIComponent(txt);
+    }
+    return /^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=ch_[a-z0-9]{6,12}$/i.test(raw) ? raw : "";
+  }
 
   function pills(el, items, current, cls, onPick) {
     el.innerHTML = items.map((it) =>
@@ -21,15 +67,17 @@
       `<p>הטבלה עולה כשיש ${need} שחקנים עם משחק מאושר. כל משחק שמדווחים לרוני מקרב אותה – ` +
       `אולי המשחק הבא שלך יפתח אותה 🎾</p>` +
       `<div class="meter" aria-hidden="true"><i style="inline-size:${Math.min(100, Math.round(100 * have / need))}%"></i></div>` +
-      `<p><a class="btn ball" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99">להתחיל עם הבוט</a></p></div>`;
+      `<p><a class="btn ball" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99%0Aref%3Dsite">להתחיל עם הבוט</a></p></div>`;
   }
 
   function render() {
     const rows = (data.tables[level] || []).filter((r) => city === "all" || r.city === city);
     const cities = Array.from(new Set(Object.values(data.tables).flat().map((r) => r.city).filter(Boolean)));
-    pills($("levels"), LEVEL_NAMES.map((n) => ({ v: n, label: n.split(" ")[1], aria: n })), level, "", (v) => { level = v; render(); });
+    if (city !== "all" && !cities.includes(city)) cities.push(city);
+    pills($("levels"), LEVEL_NAMES.map((n) => ({ v: n, label: n.split(" ")[1], aria: n })), level, "",
+      (v) => { level = v; levelPicked = true; render(); });
     pills($("cities"), [{ v: "all", label: "כל הערים" }].concat(cities.map((c) => ({ v: c, label: c }))), city, "city",
-      (v) => { city = v; render(); });
+      (v) => { city = v; syncCityUrl(); render(); });
     $("board-sub").textContent = `${level} · ${city === "all" ? "כל הערים" : city} · עודכן ${data.updated || ""}`;
     if (!rows.length) {
       $("board").innerHTML = `<div class="board"><div class="empty">עוד אין שחקנים בטבלה הזו – אולי תהיו הראשונים 🎾</div></div>`;
@@ -49,9 +97,9 @@
         `<div class="rec" data-label="מאזן">${r.wins}–${r.losses}</div>` +
         (r.streak >= 2 ? `<div class="streak">${r.streak} ברצף</div>` : `<div class="streak none">–</div>`) +
         `</div><div class="pts">${r.points}</div>` +
-        // the challenge link comes from the bot (services/challenges.py): wa.me/…?text=אתגר <code>
-        `<div class="ch">${/^https:\/\/(t\.me|wa\.me)\//.test(r.challenge || "") ?
-          `<a class="ch-btn" href="${esc(r.challenge)}" target="_blank" rel="noopener" aria-label="לאתגר את ${esc(r.name)} למשחק">⚔️ אתגר</a>` : ""}</div></div>`;
+        // the challenge link comes from the bot (services/challenges.py) - see challengeHref()
+        `<div class="ch">${challengeHref(r.challenge || "") ?
+          `<a class="ch-btn" href="${esc(challengeHref(r.challenge))}" target="_blank" rel="noopener" aria-label="לאתגר את ${esc(r.name)} למשחק">⚔️ אתגר</a>` : ""}</div></div>`;
     }).join("");
     $("board").innerHTML = `<div class="board"><div class="grid">${head}${body}</div></div>`;
   }
@@ -69,12 +117,16 @@
     .then((d) => {
       data = d;
       if (!d.ready) return soon();
-      const withRows = LEVEL_NAMES.filter((n) => (d.tables[n] || []).length);
-      level = withRows.includes("רמה 3") ? "רמה 3" : (withRows[0] || "רמה 3");
+      if (!levelPicked) {
+        const inCity = LEVEL_NAMES.filter((n) => (d.tables[n] || []).some((r) => city === "all" || r.city === city));
+        const withRows = inCity.length ? inCity : LEVEL_NAMES.filter((n) => (d.tables[n] || []).length);
+        level = withRows.includes("רמה 3") ? "רמה 3" : (withRows[0] || "רמה 3");
+      }
       $("filters").hidden = false;
       $("legend").hidden = false;
       render();
       ticker();
+      flashBoard();
     })
     .catch(() => { $("board-sub").textContent = "הטבלה לא נטענה כרגע – נסו שוב בעוד רגע."; });
 })();
