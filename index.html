@@ -119,7 +119,11 @@ td.rank{color:var(--lime);font-weight:700;width:56px}
 .pl .ini{width:30px;height:30px;border-radius:50%;background:#16285A;display:grid;place-items:center;font-size:13px;flex:none}
 .tag{font-size:11.5px;color:var(--mute);border:1px solid #2A3D6E;border-radius:999px;padding:0 8px}
 td.pts{font-weight:700}
-.ch{font-size:13px;text-decoration:none;color:var(--lime);border:1px solid rgba(221,245,58,.4);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.ch{display:inline-flex;align-items:center;justify-content:center;min-height:36px;font-size:13px;text-decoration:none;color:var(--lime);border:1px solid rgba(221,245,58,.4);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.ch:hover,.ch:focus-visible{background:rgba(221,245,58,.10)}
+section.block{scroll-margin-top:76px}
+#board .table{transition:box-shadow .4s ease,border-color .4s ease}
+#board.board-flash .table{border-color:var(--lime);box-shadow:0 0 0 2px rgba(221,245,58,.55),0 0 28px rgba(221,245,58,.18)}
 .empty{padding:28px;text-align:center;color:var(--mute)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute);margin-top:14px}
 .legend b{color:#C9D3EC;font-weight:500}
@@ -153,6 +157,20 @@ footer a{color:#C9D3EC}
   td,th{padding:10px 10px}
   .chat{height:500px}
   section.block{padding:60px 0}
+  /* board on a phone: fixed layout so every column (incl. the challenge button,
+     last in RTL) fits a 360px screen instead of being clipped by overflow:hidden */
+  .table{overflow-x:auto}
+  .table table{table-layout:fixed;font-size:14px}
+  .table th,.table td{padding:8px 6px;overflow-wrap:break-word}
+  .table th.rank,.table td.rank{width:34px}
+  .table th.rec,.table td.rec{width:50px}
+  .table th.pts,.table td.pts{width:54px}
+  .table th.act,.table td.act{width:78px}
+  .pl{gap:7px;flex-wrap:wrap;min-width:0}
+  .pl .ini{width:26px;height:26px;font-size:12px}
+  .pl .nm{min-width:0;overflow-wrap:anywhere}
+  .ch{width:100%;min-height:44px;padding:8px 4px;font-size:14px}
+  .pill{min-height:40px;padding:8px 12px}
 }
 @media (max-width:767px){
   .fab{left:12px;bottom:12px;gap:6px;padding:4px 12px 4px 4px;min-width:44px;min-height:44px;max-width:calc(100vw - 24px);opacity:0;visibility:hidden;pointer-events:none}
@@ -162,7 +180,7 @@ footer a{color:#C9D3EC}
   .fab .fab-short{display:block;color:var(--lime);font-weight:800;font-size:15px;line-height:1}
   footer{padding-bottom:96px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.fab{transition:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.fab,#board .table{transition:none}}
 </style>
 </head>
 <body>
@@ -177,8 +195,8 @@ footer a{color:#C9D3EC}
       <a class="plain" href="#about">על השירות</a>
       <a class="plain" href="https://app.getennis.com/me">האזור שלי</a>
       <span class="actions">
-        <a class="btn btn-ghost btn-sm" href="https://wa.me/972515564580?text=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%AA%D7%95%D7%A6%D7%90%D7%94" target="_blank" rel="noopener">דיווח תוצאה</a>
-        <a class="btn btn-lime btn-sm" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener">להתחיל עם רוני</a>
+        <a class="btn btn-ghost btn-sm" href="https://wa.me/972515564580?text=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%AA%D7%95%D7%A6%D7%90%D7%94%0Aref%3Dsite" target="_blank" rel="noopener">דיווח תוצאה</a>
+        <a class="btn btn-lime btn-sm" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99%0Aref%3Dsite" target="_blank" rel="noopener">להתחיל עם רוני</a>
       </span>
     </nav>
   </div>
@@ -192,7 +210,7 @@ footer a{color:#C9D3EC}
       <h1>המשחק הבא שלך<span>כבר מחכה במגרש</span></h1>
       <p class="lede">רוני מוצא לך שותף לטניס ברמה שלך. בקשה אחת, וכל מי שמתאים מקבל הצעה. אחרי המשחק אפשר לעדכן את התוצאה, והטבלה מתעדכנת.</p>
       <div class="cta-row">
-        <a class="btn btn-lime" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener">לכתוב לרוני בוואטסאפ ←</a>
+        <a class="btn btn-lime" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99%0Aref%3Dsite" target="_blank" rel="noopener">לכתוב לרוני בוואטסאפ ←</a>
         <a class="btn btn-ghost" href="#board">לטבלת הדירוג</a>
       </div>
       <div class="facts">
@@ -204,15 +222,15 @@ footer a{color:#C9D3EC}
     <div>
       <div class="chat" aria-label="הדגמה של שיחה עם רוני">
         <div class="chat-head">
-          <a class="av" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="לפתוח שיחה עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="42px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="42px" alt="" width="42" height="42"></picture></a>
+          <a class="av" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99%0Aref%3Dsite" target="_blank" rel="noopener" aria-label="לפתוח שיחה עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="42px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="42px" alt="" width="42" height="42"></picture></a>
           <div class="who"><b>רוני · GeTennis</b><small>בוואטסאפ</small></div>
           <span class="demo-tag">הדגמה</span>
           <button class="replay" type="button" id="replay" aria-label="להריץ שוב את ההדגמה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
         </div>
         <div class="msgs" id="msgs" aria-live="polite"></div>
         <div class="quick">
-          <a href="https://wa.me/972515564580?text=%D7%91%D7%90%20%D7%9C%D7%99%20%D7%9C%D7%A9%D7%97%D7%A7%20%D7%94%D7%A2%D7%A8%D7%91" target="_blank" rel="noopener">בא לי לשחק הערב</a>
-          <a href="https://wa.me/972515564580?text=%D7%9E%D7%97%D7%A4%D7%A9%20%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D" target="_blank" rel="noopener">מחפש שותף בירושלים</a>
+          <a href="https://wa.me/972515564580?text=%D7%91%D7%90%20%D7%9C%D7%99%20%D7%9C%D7%A9%D7%97%D7%A7%20%D7%94%D7%A2%D7%A8%D7%91%0Aref%3Dsite" target="_blank" rel="noopener">בא לי לשחק הערב</a>
+          <a href="https://wa.me/972515564580?text=%D7%9E%D7%97%D7%A4%D7%A9%20%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D%0Aref%3Dsite" target="_blank" rel="noopener">מחפש שותף בירושלים</a>
         </div>
         <form class="compose" id="compose">
           <input id="compose-text" type="text" placeholder="כתבו לרוני… השיחה תיפתח בוואטסאפ" aria-label="הודעה לרוני">
@@ -255,7 +273,7 @@ footer a{color:#C9D3EC}
         <h2>לוח התוצאות והדירוג</h2>
         <p class="sub" id="board-sub">טוען…</p>
       </div>
-      <a class="btn btn-ghost btn-sm" href="https://wa.me/972515564580?text=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%AA%D7%95%D7%A6%D7%90%D7%94" target="_blank" rel="noopener">לדווח תוצאה</a>
+      <a class="btn btn-ghost btn-sm" href="https://wa.me/972515564580?text=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%AA%D7%95%D7%A6%D7%90%D7%94%0Aref%3Dsite-board" target="_blank" rel="noopener">לדווח תוצאה</a>
     </div>
     <div class="recent" id="recent" hidden></div>
     <div class="filters">
@@ -313,7 +331,7 @@ footer a{color:#C9D3EC}
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99" target="_blank" rel="noopener" aria-label="מתחילים לדבר עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="40px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="40px" alt="" width="36" height="36"></picture><span class="fab-copy"><b>מתחילים לדבר עם רוני</b><small>בוואטסאפ</small></span><b class="fab-short">רוני</b></a>
+<a class="fab" href="https://wa.me/972515564580?text=%D7%94%D7%99%D7%99%0Aref%3Dsite" target="_blank" rel="noopener" aria-label="מתחילים לדבר עם רוני בוואטסאפ"><picture><source type="image/webp" srcset="assets/roni-logo-48.webp 48w, assets/roni-logo-96.webp 96w, assets/roni-logo-192.webp 192w" sizes="40px"><img src="assets/roni-logo-96.png" srcset="assets/roni-logo-48.png 48w, assets/roni-logo-96.png 96w, assets/roni-logo-192.png 192w" sizes="40px" alt="" width="36" height="36"></picture><span class="fab-copy"><b>מתחילים לדבר עם רוני</b><small>בוואטסאפ</small></span><b class="fab-short">רוני</b></a>
 
 <script>
 (function(){
@@ -361,13 +379,62 @@ footer a{color:#C9D3EC}
   $("compose").addEventListener("submit", function(e){
     e.preventDefault();
     var txt = $("compose-text").value.trim() || "היי";
-    window.open(WA + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    window.open(WA + "?text=" + encodeURIComponent(txt + "\nref=site"), "_blank", "noopener");
   });
 
   // Leaderboard: data/tables.json is written by the bot about once an hour.
   var SNAPSHOT = { "ready": true, "ranked": 8, "players": 8, "tables": { "רמה 1": [ { "rank": 1, "name": "יפעת", "anon": false, "emoji": "🎾", "city": "ירושלים", "points": 1042, "wins": 1, "losses": 0, "streak": 1, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%99%D7%A4%D7%A2%D7%AA" }, { "rank": 2, "name": "אילן א.", "anon": false, "emoji": "🐢", "city": "ירושלים", "points": 1000, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%90%D7%99%D7%9C%D7%9F%20%D7%90." } ], "רמה 2": [], "רמה 3": [ { "rank": 1, "name": "yedidia", "anon": false, "emoji": "🎾", "city": "ירושלים", "points": 1400, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20yedidia" }, { "rank": 2, "name": "יואב ב.", "anon": false, "emoji": "🦊", "city": "ירושלים", "points": 1400, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%99%D7%95%D7%90%D7%91%20%D7%91." }, { "rank": 3, "name": "אפילו ע.", "anon": false, "emoji": "🦊", "city": "רחובות", "points": 1400, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%99%D7%9C%D7%95%20%D7%A2." }, { "rank": 4, "name": "Akiva I.", "anon": false, "emoji": "🎾", "city": "ירושלים", "points": 1400, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20Akiva%20I." }, { "rank": 5, "name": "מרדכי א.", "anon": false, "emoji": "🐢", "city": "ירושלים", "points": 1358, "wins": 0, "losses": 1, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%9E%D7%A8%D7%93%D7%9B%D7%99%20%D7%90." } ], "רמה 4": [ { "rank": 1, "name": "שחקן אנונימי", "anon": true, "emoji": "🦁", "city": "ירושלים", "points": 1600, "wins": 0, "losses": 0, "streak": 0, "new": true, "move": 0, "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20c217ea34" } ], "רמה 5": [] }, "recent": [ "יפעת ניצחה את מרדכי א. · 5-1" ], "updated": "09.12 01:01" };
   var LEVELS = ["רמה 1","רמה 2","רמה 3","רמה 4","רמה 5"];
-  var data = SNAPSHOT, level = "רמה 3", city = "all";
+  // Deep link: ?city=jerusalem|tel-aviv|haifa (Hebrew city names work too) preselects the
+  // city filter; #board (or a city param) scrolls to the board and highlights it.
+  // Only the city slug is read from the URL - no personal data. The choice is not persisted:
+  // this page has no localStorage pattern, so the URL is the source of truth.
+  var CITY_SLUGS = {"jerusalem":"ירושלים","tel-aviv":"תל אביב","tel_aviv":"תל אביב","telaviv":"תל אביב","haifa":"חיפה"};
+  var CITY_TO_SLUG = {"ירושלים":"jerusalem","תל אביב":"tel-aviv","חיפה":"haifa"};
+  function cityFromQuery(){
+    var raw = "";
+    try { raw = (new URLSearchParams(location.search).get("city") || "").trim(); } catch(e) {}
+    if (!raw) return "all";
+    return CITY_SLUGS[raw.toLowerCase()] || raw.replace(/-/g, " ");
+  }
+  var deepLink = location.hash === "#board" || cityFromQuery() !== "all";
+  var data = SNAPSHOT, level = "רמה 3", city = cityFromQuery(), levelPicked = false;
+  function syncCityUrl(){
+    try {
+      var u = new URL(location.href);
+      if (city === "all") u.searchParams.delete("city");
+      else u.searchParams.set("city", CITY_TO_SLUG[city] || city);
+      history.replaceState(null, "", u);
+    } catch(e) {}
+  }
+  function flashBoard(){
+    if (!deepLink) return;
+    var sec = $("board"); if (!sec) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var y = sec.getBoundingClientRect().top + window.pageYOffset - 76;
+    window.scrollTo({top: Math.max(0, y), behavior: reduce ? "auto" : "instant"});
+    sec.classList.add("board-flash");
+    setTimeout(function(){ sec.classList.remove("board-flash"); }, 2400);
+  }
+  // Challenge links come from the bot (data/tables.json): "אתגר את <name>", plus " (<code>)"
+  // when the name is not unique, or "אתגר <code>" for anonymous players - exactly the text
+  // challenges.py target_code() parses. Keep that text byte-for-byte (code included whenever
+  // the bot sent one), re-encode it properly, and append the attribution token on its own
+  // line: "<challenge text>\nref=site-board". The bot strips a trailing ref= line before
+  // parsing (see PR notes - that bot change must land before/with this one).
+  // Telegram fallback links (t.me/...?start=ch_<code>) are passed through unchanged:
+  // the start parameter cannot carry a ref token.
+  function challengeHref(raw){
+    if (!raw) return "";
+    var m = /^https:\/\/wa\.me\/(\d{7,15})(?:\?text=([^&]*))?$/.exec(raw);
+    if (m) {
+      var txt = "";
+      try { txt = decodeURIComponent((m[2] || "").replace(/\+/g, " ")); } catch(e) { txt = m[2] || ""; }
+      if (!/(^|\n)ref=[a-z0-9-]+\s*$/i.test(txt)) txt += "\nref=site-board";
+      return "https://wa.me/" + m[1] + "?text=" + encodeURIComponent(txt);
+    }
+    return /^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=ch_[a-z0-9]{6,12}$/i.test(raw) ? raw : "";
+  }
   function pills(el, items, cur, pick){
     el.innerHTML = items.map(function(it){return '<button type="button" class="pill" aria-pressed="'+(it.v===cur)+'" data-v="'+esc(it.v)+'">'+esc(it.label)+'</button>'}).join("");
     Array.prototype.forEach.call(el.querySelectorAll("button"), function(b){b.addEventListener("click", function(){pick(b.dataset.v)})});
@@ -375,22 +442,29 @@ footer a{color:#C9D3EC}
   function render(){
     var all = [].concat.apply([], LEVELS.map(function(n){return data.tables[n]||[]}));
     var cities = all.map(function(r){return r.city}).filter(function(c,i,a){return c && a.indexOf(c)===i});
-    pills($("levels"), LEVELS.map(function(n){return {v:n,label:n.split(" ")[1]}}), level, function(v){level=v;render()});
-    pills($("cities"), [{v:"all",label:"כל הערים"}].concat(cities.map(function(c){return {v:c,label:c}})), city, function(v){city=v;render()});
+    if (city !== "all" && cities.indexOf(city) < 0) cities.push(city);
+    pills($("levels"), LEVELS.map(function(n){return {v:n,label:n.split(" ")[1]}}), level, function(v){level=v;levelPicked=true;render()});
+    pills($("cities"), [{v:"all",label:"כל הערים"}].concat(cities.map(function(c){return {v:c,label:c}})), city, function(v){city=v;syncCityUrl();render()});
     $("board-sub").textContent = data.players + " שחקנים רשומים · עודכן " + (data.updated||"");
     var rec = data.recent||[];
     if (rec.length){ $("recent").innerHTML = "<b>תוצאות אחרונות</b>" + rec.map(function(t){return "<span>"+esc(t)+"</span>"}).join(""); $("recent").hidden=false; }
     var rows = (data.tables[level]||[]).filter(function(r){return city==="all"||r.city===city});
     if (!rows.length){ $("table").innerHTML = '<div class="empty">עוד אין שחקנים בטבלה הזו. אולי תהיו הראשונים.</div>'; return; }
-    var head = '<tr><th>מקום</th><th>שחקן/ית</th><th class="city">עיר</th><th>מאזן</th><th class="streak">רצף</th><th>נקודות</th><th></th></tr>';
+    var head = '<tr><th class="rank">מקום</th><th class="player">שחקן/ית</th><th class="city">עיר</th><th class="rec">מאזן</th><th class="streak">רצף</th><th class="pts">נקודות</th><th class="act"></th></tr>';
     var body = rows.map(function(r){
       var ini = r.anon ? esc(r.emoji) : esc(r.name.charAt(0));
-      var ch = /^https:\/\/wa\.me\//.test(r.challenge||"") ? '<a class="ch" href="'+esc(r.challenge)+'" target="_blank" rel="noopener" aria-label="לאתגר את '+esc(r.name)+' למשחק">לאתגר</a>' : "";
-      return '<tr><td class="rank">'+r.rank+'</td><td><span class="pl"><span class="ini">'+ini+'</span><span>'+esc(r.name)+'</span>'+(r.new?'<span class="tag">חדש/ה</span>':'')+'</span></td><td class="city">'+esc(r.city||"")+'</td><td><bdi dir="ltr">'+r.wins+'–'+r.losses+'</bdi></td><td class="streak">'+(r.streak>=2?r.streak:'–')+'</td><td class="pts">'+r.points+'</td><td>'+ch+'</td></tr>';
+      var href = challengeHref(r.challenge||"");
+      var ch = href ? '<a class="ch" href="'+esc(href)+'" target="_blank" rel="noopener" aria-label="לאתגר את '+esc(r.name)+' למשחק">לאתגר</a>' : "";
+      return '<tr><td class="rank">'+r.rank+'</td><td class="player"><span class="pl"><span class="ini">'+ini+'</span><span class="nm">'+esc(r.name)+'</span>'+(r.new?'<span class="tag">חדש/ה</span>':'')+'</span></td><td class="city">'+esc(r.city||"")+'</td><td class="rec"><bdi dir="ltr">'+r.wins+'–'+r.losses+'</bdi></td><td class="streak">'+(r.streak>=2?r.streak:'–')+'</td><td class="pts">'+r.points+'</td><td class="act">'+ch+'</td></tr>';
     }).join("");
     $("table").innerHTML = "<table>"+head+body+"</table>";
   }
-  function pickLevel(){ var w = LEVELS.filter(function(n){return (data.tables[n]||[]).length}); level = w.indexOf("רמה 3")>=0 ? "רמה 3" : (w[0]||"רמה 3"); }
+  function pickLevel(){
+    if (levelPicked) return;
+    var inCity = LEVELS.filter(function(n){return (data.tables[n]||[]).some(function(r){return city==="all"||r.city===city})});
+    var w = inCity.length ? inCity : LEVELS.filter(function(n){return (data.tables[n]||[]).length});
+    level = w.indexOf("רמה 3")>=0 ? "רמה 3" : (w[0]||"רמה 3");
+  }
 
   // Youth table: sibling key data.youth, bands "רמה 1"–"רמה 5", same row fields as the adult tables.
   // The section stays hidden until at least one real row is there. No challenge links.
@@ -450,7 +524,7 @@ footer a{color:#C9D3EC}
     else recent.hidden = true;
     var rows = bands[youthLevel].filter(function(r){return youthCity === "all" || r.city === youthCity});
     if (!rows.length){ $("youth-table").innerHTML = '<div class="empty">עוד אין שחקנים בטבלה הזו. אולי תהיו הראשונים.</div>'; return; }
-    var head = '<tr><th>מקום</th><th>שחקן/ית</th><th class="city">עיר</th><th>מאזן</th><th class="streak">רצף</th><th>נקודות</th></tr>';
+    var head = '<tr><th class="rank">מקום</th><th class="player">שחקן/ית</th><th class="city">עיר</th><th class="rec">מאזן</th><th class="streak">רצף</th><th class="pts">נקודות</th></tr>';
     var body = rows.map(function(r){
       var shown = youthDisplayName(r);
       var ini = r.anon ? esc(r.emoji || "🎾") : esc(shown.charAt(0));
@@ -461,8 +535,8 @@ footer a{color:#C9D3EC}
     $("youth-table").innerHTML = "<table>"+head+body+"</table>";
   }
 
-  pickLevel(); render(); renderYouth();
-  fetch("data/tables.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){ if(d && d.tables){ data=d; pickLevel(); render(); renderYouth(); } }).catch(function(){});
+  pickLevel(); render(); renderYouth(); flashBoard();
+  fetch("data/tables.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){ if(d && d.tables){ data=d; pickLevel(); render(); renderYouth(); flashBoard(); } }).catch(function(){});
 })();
 </script>
 </body>

@@ -93,7 +93,10 @@ h2.display { margin: 0 0 6px; font-size: clamp(36px, 5vw, 52px); line-height: 1.
 .pill.city[aria-pressed="true"] { background: var(--text); border-color: var(--text); }
 .filters { display: flex; flex-direction: column; gap: 8px; }
 .filters[hidden], .legend[hidden] { display: none; }
-.board { background: var(--court-2); border: 2px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
+.board { background: var(--court-2); border: 2px solid var(--line); border-radius: var(--radius); overflow-x: auto;
+  transition: box-shadow .4s ease, border-color .4s ease; }
+section[id] { scroll-margin-top: 76px; }
+.board-flash .board, .board.board-flash { border-color: var(--ball); box-shadow: 0 0 0 2px rgb(230 245 58 / .55), 0 0 28px rgb(230 245 58 / .18); }
 .board .grid { min-inline-size: 640px; }
 .board .r { display: grid; grid-template-columns: 76px minmax(0, 2fr) minmax(0, 1fr) 80px 110px 90px 96px;
   align-items: center; padding: 12px 16px; border-block-start: 1px solid var(--line-2); }
@@ -214,10 +217,10 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-cont
   .board .r.head { display: none; }
   .board .r { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "rank who pts" "rank meta ch";
     gap: 4px 10px; padding: 12px; }
-  .board .r > .ch { grid-area: ch; }
-  .ch-btn { min-block-size: 32px; padding: 0 10px; font-size: 14px; }
+  .board .r > .ch { grid-area: ch; min-inline-size: 0; }
+  .ch-btn { min-block-size: 44px; padding: 0 12px; font-size: 14px; }
   .board .r > .rank { grid-area: rank; flex-direction: column; gap: 0; }
-  .board .r > .who { grid-area: who; font-size: 17px; gap: 10px; flex-wrap: wrap; }
+  .board .r > .who { grid-area: who; font-size: 17px; gap: 10px; flex-wrap: wrap; overflow-wrap: anywhere; }
   .board .r > .pts { grid-area: pts; text-align: center; line-height: 1.1; }
   .board .r > .pts::after { content: "נקודות"; display: block; font: 600 12px "Assistant", sans-serif; color: var(--muted); }
   .board .meta { grid-area: meta; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 14px; color: var(--soft);
@@ -245,5 +248,5 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-cont
   .nav .links a.btn { padding: 0 12px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
