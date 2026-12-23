@@ -34,10 +34,12 @@
     sec.classList.add("board-flash");
     setTimeout(() => sec.classList.remove("board-flash"), 2400);
   }
-  // Challenge links come from the bot: "אתגר את <name>" (+ " (<code>)" when the name is not
-  // unique) or "אתגר <code>" - exactly what challenges.py target_code() parses. Keep that
-  // text byte-for-byte, re-encode it, and append the attribution token on its own line:
-  // "<challenge text>\nref=site-board" (the bot strips a trailing ref= line before parsing).
+  // Challenge links come from the bot. Current text: "אתגר את <name>\nch=<code>" - a clean name
+  // line, the player's code at the end. Legacy exports ("אתגר את <name> (<code>)", "אתגר <code>")
+  // are rewritten to that clean form here, so the prefilled WhatsApp message never shows a code
+  // next to the name even before the bot's next hourly export. Then the attribution token goes
+  // on its own last line: "<challenge text>\nref=site-board". challenges.py target_code() parses
+  // all of these, including when WhatsApp flattens the newlines to spaces.
   // Telegram fallback links pass through unchanged - ?start= cannot carry a ref token.
   function challengeHref(raw) {
     if (!raw) return "";
@@ -45,7 +47,12 @@
     if (m) {
       let txt = "";
       try { txt = decodeURIComponent((m[2] || "").replace(/\+/g, " ")); } catch (e) { txt = m[2] || ""; }
-      if (!/(^|\n)ref=[a-z0-9-]+\s*$/i.test(txt)) txt += "\nref=site-board";
+      txt = txt.replace(/[ \t\r\n]+ref=[a-z0-9-]+\s*$/i, "");  // re-added below, on its own line
+      const legacy = /^אתגר את (.+?) \(([a-z0-9]{6,12})\)$/i.exec(txt);
+      const bare = /^אתגר ([a-z0-9]{6,12})$/i.exec(txt);
+      if (legacy) txt = "אתגר את " + legacy[1] + "\nch=" + legacy[2].toLowerCase();
+      else if (bare) txt = "אתגר שחקן מהטבלה\nch=" + bare[1].toLowerCase();
+      if (txt) txt += "\nref=site-board";
       return "https://wa.me/" + m[1] + "?text=" + encodeURIComponent(txt);
     }
     return /^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=ch_[a-z0-9]{6,12}$/i.test(raw) ? raw : "";
