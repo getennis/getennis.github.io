@@ -416,12 +416,12 @@ footer a{color:#C9D3EC}
     sec.classList.add("board-flash");
     setTimeout(function(){ sec.classList.remove("board-flash"); }, 2400);
   }
-  // Challenge links come from the bot (data/tables.json): "אתגר את <name>", plus " (<code>)"
-  // when the name is not unique, or "אתגר <code>" for anonymous players - exactly the text
-  // challenges.py target_code() parses. Keep that text byte-for-byte (code included whenever
-  // the bot sent one), re-encode it properly, and append the attribution token on its own
-  // line: "<challenge text>\nref=site-board". The bot strips a trailing ref= line before
-  // parsing (see PR notes - that bot change must land before/with this one).
+  // Challenge links come from the bot (data/tables.json). Current text: "אתגר את <name>\nch=<code>"
+  // - a clean name line, the player's code at the end. Legacy exports ("אתגר את <name> (<code>)",
+  // "אתגר <code>") are rewritten to that clean form here, so the prefilled WhatsApp message never
+  // shows a code next to the name even before the bot's next hourly export. Then the attribution
+  // token goes on its own last line: "<challenge text>\nref=site-board". challenges.py
+  // target_code() parses all of these, including when WhatsApp flattens the newlines to spaces.
   // Telegram fallback links (t.me/...?start=ch_<code>) are passed through unchanged:
   // the start parameter cannot carry a ref token.
   function challengeHref(raw){
@@ -430,7 +430,12 @@ footer a{color:#C9D3EC}
     if (m) {
       var txt = "";
       try { txt = decodeURIComponent((m[2] || "").replace(/\+/g, " ")); } catch(e) { txt = m[2] || ""; }
-      if (!/(^|\n)ref=[a-z0-9-]+\s*$/i.test(txt)) txt += "\nref=site-board";
+      txt = txt.replace(/[ \t\r\n]+ref=[a-z0-9-]+\s*$/i, "");  // re-added below, on its own line
+      var legacy = /^אתגר את (.+?) \(([a-z0-9]{6,12})\)$/i.exec(txt);
+      var bare = /^אתגר ([a-z0-9]{6,12})$/i.exec(txt);
+      if (legacy) txt = "אתגר את " + legacy[1] + "\nch=" + legacy[2].toLowerCase();
+      else if (bare) txt = "אתגר שחקן מהטבלה\nch=" + bare[1].toLowerCase();
+      if (txt) txt += "\nref=site-board";
       return "https://wa.me/" + m[1] + "?text=" + encodeURIComponent(txt);
     }
     return /^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=ch_[a-z0-9]{6,12}$/i.test(raw) ? raw : "";
