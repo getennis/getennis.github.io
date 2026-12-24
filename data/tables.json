@@ -1,7 +1,7 @@
 {
  "ready": true,
- "ranked": 8,
- "players": 8,
+ "ranked": 9,
+ "players": 9,
  "tables": {
   "רמה 1": [
    {
@@ -33,7 +33,22 @@
     "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20%D7%90%D7%99%D7%9C%D7%9F%20%D7%90.%0Ach%3D8569793a"
    }
   ],
-  "רמה 2": [],
+  "רמה 2": [
+   {
+    "rank": 1,
+    "name": "Yonatan O.",
+    "anon": false,
+    "emoji": "🎾",
+    "city": "ירושלים",
+    "points": 1200,
+    "wins": 0,
+    "losses": 0,
+    "streak": 0,
+    "new": true,
+    "move": 0,
+    "challenge": "https://wa.me/972515564580?text=%D7%90%D7%AA%D7%92%D7%A8%20%D7%90%D7%AA%20Yonatan%20O.%0Ach%3D24087249"
+   }
+  ],
   "רמה 3": [
    {
     "rank": 1,
@@ -127,5 +142,5 @@
  "recent": [
   "יפעת ניצחה את מרדכי א. · 5-1"
  ],
- "updated": "23.12 13:25"
+ "updated": "24.12 13:49"
 }
